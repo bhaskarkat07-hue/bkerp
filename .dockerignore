@@ -1,9 +1,10 @@
 *
 !package.json
 !package-lock.json
-!*.ts
-!*.tsx
-!*.css
+!src/
+!src/**
+!tsconfig.json
 !index.html
 !*.mjs
 test.mjs
+

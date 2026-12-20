@@ -1,13 +1,41 @@
 # Work2Hire ERP
 
-Phase 1 local pilot built with React, TypeScript, Bootstrap 5, Express and SQLite. Use Node 22.14 or compatible newer Node with node:sqlite. Run `npm ci`, `npm run build`, then `npm start`. Open http://127.0.0.1:4173 and select Create workspace. The first account becomes administrator. Run `npm test` after building with Chrome installed.
+Local pilot built with React, TypeScript, Bootstrap 5, Express and SQLite. Use Node 22.14 or compatible newer Node with node:sqlite. Run `npm ci`, `npm run build`, then `npm start`. Open http://127.0.0.1:4173 and select Create workspace. The first account becomes administrator. Run `npm test` after building with Chrome installed.
 
 - [Business requirements and proposed workflow](docs/BUSINESS_REQUIREMENTS.md)
 - [First release blueprint and worked calculations](docs/BLUEPRINT.md)
 - [Project progress](PROGRESS.md)
 
-Company, branches, accounts and audit events persist in workspace.sqlite. Sessions expire after eight hours or on restart. Signed-out figures are illustrative. Sign in and open Recruitment to add a client, assign a job, create a candidate and link an application. Select the application to update its stage. Admins confirm joining with a note. Members see jobs assigned to them and candidates they created or linked to their jobs. Refresh to see changes made by other users. The app supports one local company and two roles. Keep it on a trusted computer. Before hosting, add managed sessions, account recovery, secure onboarding, backups, transport security and production database infrastructure.
+Company, branches, accounts and audit events persist in workspace.sqlite. Sessions expire after eight hours or on restart. Sign in and open Recruitment to add a client, assign a job, create a candidate and link an application. Select the application to update its stage. Admins confirm joining with a note. Members see jobs assigned to them and candidates they created or linked to their jobs. Refresh to see changes made by other users. The app supports one local company and two roles. Keep it on a trusted computer. Before hosting, add managed sessions, account recovery, secure onboarding, backups, transport security and production database infrastructure.
 
+
+## React project structure
+
+```text
+index.html                 Vite entry document
+tsconfig.json              Strict TypeScript settings for src
+src/
+  main.tsx                 Global CSS and React mount
+  app/
+    App.tsx                Workspace shell, navigation and session state
+    types.ts               Workspace response and account types
+  api/workspace.ts         Shared JSON requests to the Express API
+  components/Toolbar.tsx   Search, sidebar and theme controls
+  features/
+    admin/                 Account security, access, company, audit and forms
+    auth/                  Landing, setup, sign-in and recovery
+    recruitment/           Hiring lists, board, dashboard and activity chart
+    operations/            Interviews, documents and placement billing
+    people/                Employee profiles, leave and payroll
+    finance/               Vendors, expenses, journal and financial reports
+    work/                  Projects, tasks, assets and alerts
+    insights/              Analytics, skill matching and workbook export
+  styles/                  Base, workspace and gold theme styles
+```
+
+Keep feature-specific components and helpers beside their screen. Put reusable UI in `src/components`. Import shared workspace types from `src/app/types.ts` and feature types directly from their owning feature. The application entry imports Bootstrap first, followed by base, workspace and gold styles in that order.
+
+Run `npm run typecheck` for TypeScript checks. Run `npm run build` before `npm test` or `npm start`. The root-level Express server serves `dist` and handles `/api` requests. Server modules, the backup command and the browser test remain at the repository root.
 
 ## Operations
 Schedule local-time interviews and attach PDFs up to 3 MB to applications. Interview events are internal only. File access follows application access. PDFs are stored in SQLite without malware scanning, so use trusted test files only.
@@ -39,3 +67,4 @@ Generate a recovery code while signed in. See [deployment and recovery](docs/DEP
 
 ## Workspace navigation
 Use Ctrl+K or the search icon to find authorized pages, clients, jobs and candidates. Enter opens the first result. Escape closes search. The sidebar toggle and theme controls save preferences in this browser. In Recruitment, filter and sort the list or choose Board view and scroll horizontally across stages. Select a card to review its history and change its stage. The overview chart uses UTC application creation dates for 7, 14 or 30 days. Select a column to inspect a day and Show total to reset it.
+
