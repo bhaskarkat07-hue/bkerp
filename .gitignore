@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.sqlite*
+*.log
+test-results/
+*.png
+
+
+backups/
+.env
+.env.*
+

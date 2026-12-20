@@ -1,0 +1,15 @@
+services:
+  pilot:
+    build: .
+    ports:
+      - "127.0.0.1:4180:4173"
+    volumes:
+      - work2hire-data:/data
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+volumes:
+  work2hire-data:
+
